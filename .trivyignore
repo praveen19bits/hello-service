@@ -1,0 +1,5 @@
+# Accepted vulnerabilities (Trivy skips these IDs).
+# Every entry needs: the CVE, why it is not exploitable here or why it can't be fixed yet,
+# and a review date. Remove it as soon as a fix is available.
+#
+# CVE-0000-00000  # reason: ... | owner: ... | review by: YYYY-MM-DD

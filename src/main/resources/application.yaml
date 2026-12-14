@@ -1,0 +1,30 @@
+spring:
+  application:
+    name: hello-service
+  lifecycle:
+    # Give in-flight requests time to finish when Kubernetes stops a pod
+    timeout-per-shutdown-phase: 20s
+
+server:
+  port: 8080
+  shutdown: graceful
+
+management:
+  endpoints:
+    web:
+      exposure:
+        # Expose only what Kubernetes needs; never expose env/heapdump/etc.
+        include: health,info
+  endpoint:
+    health:
+      probes:
+        enabled: true          # /actuator/health/liveness and /actuator/health/readiness
+      show-details: never
+  info:
+    env:
+      enabled: true
+
+info:
+  app:
+    name: ${spring.application.name}
+    version: ${APP_VERSION:dev}
