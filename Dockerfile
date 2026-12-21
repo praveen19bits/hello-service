@@ -6,7 +6,7 @@
 # to bump them, and the Trivy image gate in CI decides if the new image is acceptable.
 
 # ---------- build stage: compile and split the fat jar into layers ----------
-FROM maven:3.10.0-eclipse-temurin-27@sha256:a83dca2f65c72ace081f55a63231adbd6d88741caa4fdc68f7d5c9e450d1070c AS build
+FROM maven:3.10.2-eclipse-temurin-27@sha256:f290c21ed5f807f94c4d9cb4bfd7d73fa2be3b3905ee508130352935eea0e23f AS build
 WORKDIR /workspace
 
 # Dependencies first: this layer is cached until pom.xml changes
